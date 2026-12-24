@@ -1,5 +1,3 @@
-/* eslint-disable no-new-func */
-
 const lookup = function(fnStr, data) {
   return new Function('obj', `
     with(obj) {
