@@ -7,6 +7,8 @@ for (const [name, path] of [
 ]) {
   test(name, async t => {
     const { default: str2fn } = await import(path);
-    behavior(t.test.bind(t), str2fn);
+    const subtests = [];
+    behavior((...args) => subtests.push(t.test(...args)), str2fn);
+    await Promise.all(subtests);
   });
 }
